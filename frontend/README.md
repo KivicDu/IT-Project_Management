@@ -21,7 +21,52 @@ frontend/
 │   └── utils/
 └── .env.example
 ```
-> Chưa có `package.json`/code: khởi tạo ở **WBS 1.1.3.3** (Tailwind + routing).
+## Chạy thử ở máy
+Cần Node.js 20 trở lên.
+```bash
+cd frontend
+npm install
+cp .env.example .env      # Windows: copy .env.example .env
+npm run dev               # mở http://localhost:5173
+```
+- `npm run build`: kiểm tra TypeScript và đóng gói bản chạy thật vào `dist/`.
+- Backend chạy ở cổng 5000. Khi chạy local, Vite tự chuyển tiếp `/api` sang backend (xem `vite.config.ts`).
+
+## Dữ liệu mẫu (chưa cần backend)
+Mặc định `VITE_USE_MOCK=true`: giao diện chạy với dữ liệu mẫu ngay trong trình duyệt (`src/services/mock/`).
+Khi backend sẵn sàng, đặt `VITE_USE_MOCK=false` trong `.env` để gọi API thật.
+
+| Vai trò | Email | Mật khẩu |
+|---|---|---|
+| Cặp đôi | linh.nguyen@example.com | linh1234 |
+| Quản trị viên | admin@wedmate.example | admin123 |
+| Tài khoản bị khóa | huy.pham@example.com | huy12345 |
+
+Tài khoản tạo mới ở chế độ dữ liệu mẫu chỉ tồn tại tới khi tải lại trang (dữ liệu mẫu nằm trong bộ nhớ trình duyệt).
+
+API trả theo quy ước `{ success, data, message }`: `src/services/http.ts` tự lấy phần `data`, lỗi lấy `message`.
+
+## Công nghệ
+Vite 6 · React 18 · TypeScript 5 · Tailwind CSS 4 (plugin `@tailwindcss/vite`) · React Router 6
+
+## Định tuyến
+Mọi đường dẫn khai báo ở `src/routes/paths.ts`, bảng route ở `src/routes/AppRoutes.tsx`.
+
+| Đường dẫn | Màn hình | Vai trò |
+|---|---|---|
+| `/` | Trang chủ | Khách |
+| `/dang-nhap`, `/dang-ky` | Đăng nhập, Đăng ký | Khách |
+| `/khoi-tao` | Khởi tạo kế hoạch cưới | Cặp đôi |
+| `/app/tong-quan` | Tổng quan | Cặp đôi |
+| `/app/cong-viec` | Công việc | Cặp đôi |
+| `/app/khach-moi`, `/app/khach-moi/so-do` | Khách mời, Sơ đồ bàn | Cặp đôi |
+| `/app/ngan-sach` | Ngân sách | Cặp đôi |
+| `/app/nha-cung-cap`, `/app/nha-cung-cap/:id` | Nhà cung cấp | Cặp đôi |
+| `/app/tro-ly-ai` | Trợ lý AI | Cặp đôi |
+| `/app/ho-so` | Hồ sơ cá nhân | Cặp đôi |
+| `/admin/nha-cung-cap`, `/admin/danh-muc`, `/admin/tai-khoan` | Trang quản trị | Admin |
+
+Màn hình chưa làm hiển thị trang tạm, ghi mã task Jira sẽ xây dựng màn hình đó.
 
 ## Yêu cầu giao diện
 - Toàn bộ **tiếng Việt**, **responsive** desktop + mobile (PF03)

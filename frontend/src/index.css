@@ -1,0 +1,85 @@
+@import 'tailwindcss';
+
+/* =========================================================
+   Design System WedMate (BKHNK-61) — màu, font lấy từ Figma "WEBmate"
+   Dùng trong class Tailwind, vd: bg-forest, text-ink, bg-rose
+   ========================================================= */
+@theme {
+  --font-sans: 'Be Vietnam Pro', system-ui, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+
+  /* Nền & đường kẻ */
+  --color-page: #faf8f6;
+  --color-line: #e8e6e1;
+  --color-line-soft: #eceae5;
+  --color-field: #d8ddd5;
+
+  /* Xanh rêu (thương hiệu) */
+  --color-forest: #254338;
+  --color-forest-600: #304f41;
+  --color-forest-500: #426151;
+  --color-forest-400: #597362;
+  --color-forest-200: #b7c9be;
+  --color-forest-100: #d4ded7;
+
+  /* Chữ */
+  --color-ink: #263f34;
+  --color-ink-soft: #35473b;
+  --color-muted: #6c756b;
+  --color-subtle: #8a9188;
+
+  /* Xanh lá nhạt (thẻ nổi bật) */
+  --color-sage-50: #f4f6f0;
+  --color-sage-100: #e7ede2;
+  --color-sage-200: #d5e1d0;
+  --color-sage-500: #7a9a82;
+  --color-sage-600: #64846b;
+
+  /* Hồng (nút chính, link) */
+  --color-rose: #b95670;
+  --color-rose-600: #a84b63;
+  --color-rose-50: #f7e9ed;
+
+  /* Be / đất */
+  --color-blush: #f1e9e3;
+  --color-sand: #dfc3b4;
+  --color-clay: #c68b73;
+  --color-clay-200: #d6a191;
+  --color-peach: #e7c7b2;
+  --color-leaf: #a9bda2;
+
+  /* Trạng thái */
+  --color-doing-bg: #fff2d9;
+  --color-doing: #8e6825;
+  --color-todo-bg: #f1f2ef;
+  --color-todo: #687166;
+  --color-done-bg: #e4eee2;
+  --color-done: #3e6b47;
+  --color-danger: #b4423f;
+  --color-danger-bg: #fbeceb;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Khung chờ (skeleton) khi đang tải */
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #eef0ea 25%, #f6f7f3 50%, #eef0ea 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: 6px;
+}
