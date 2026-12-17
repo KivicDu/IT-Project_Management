@@ -86,10 +86,3 @@ Thứ tự trên trang, từ trên xuống, theo Figma màn hình "05 · Tổng 
 - **Chưa có kế hoạch**: mọi trang `/app/*` chuyển về `/khoi-tao` để tạo kế hoạch trước (AC01: mỗi tài khoản 1 kế hoạch).
 - **Đếm ngược**: tính theo ngày, không theo giờ; đã qua ngày cưới thì hiện 0 (AC02).
 
-## 6. Quyết định chốt
-
-1. Chatbot có **2 điểm vào** (widget + trang riêng) dùng chung 1 component.
-2. Gợi ý nhanh cố định 3 câu ở bản MVP; nội dung câu do BA (TV4) duyệt.
-3. Câu trả lời hiển thị dạng **markdown** để AI trình bày được bảng ngân sách.
-4. Lỗi AI **không làm mất câu hỏi**, luôn có nút Thử lại (theo BKHNK-182, BKHNK-185).
-5. Thẻ đếm ngược và tiến độ đặt **đầu trang** Tổng quan; ngân sách và khách mời ngay bên dưới.
